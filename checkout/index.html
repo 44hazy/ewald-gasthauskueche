@@ -431,6 +431,7 @@ body.shop{padding-bottom:0;display:flex;flex-direction:column;min-height:100vh;b
 }
 </style>
 
+<script src="../assets/count.js" data-page="checkout"></script>
 </head>
 <body class="shop shop--checkout" data-shop-page="checkout" data-lp-world="editorial">
 <header class="g-top" id="top"><div class="g-wrap">
@@ -461,7 +462,7 @@ body.shop{padding-bottom:0;display:flex;flex-direction:column;min-height:100vh;b
 <script type="module">
 try {
   const back = new URL('../thanks/', location.href).href;
-  const checkout = window.WhopElements({ locale: 'de', appearance: { theme: { appearance: 'light' } } }).checkout.create({ plan: 'plan_5LFjheJuQpkVQ', returnUrl: back });
+  const checkout = window.WhopElements({ locale: 'de', appearance: { theme: { appearance: 'light' } } }).checkout.create({ plan: 'plan_5LFjheJuQpkVQ', returnUrl: back, onComplete: (c) => { try { if (!c || c.result === 'payment') window.ebCount('buy'); } catch (e) {} } });
   checkout.create('checkout').mount('#whop-checkout');
 } catch (e) { console.warn('Whop checkout embed failed', e); }
 </script>
