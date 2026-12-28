@@ -420,8 +420,14 @@ body.shop{padding-bottom:0;display:flex;flex-direction:column;min-height:100vh;b
 .g-legal{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
 .g-legal a{font:500 13px/1.5 var(--font-label);letter-spacing:.08em;text-transform:uppercase;text-underline-offset:5px;min-height:44px;display:inline-flex;align-items:center}
 
+.shop-hint{font:400 15px/1.5 var(--font-label);color:var(--ink2);margin:6px 0 14px}
 @media(max-width:900px){
   .shop-checkout{display:flex;flex-direction:column;gap:24px}
+  .shop-col--pay{order:-1}
+  .shop-col--order{display:none}
+  .shop-pay h1{font-size:22px;margin:0 0 2px}
+  .shop-hint{text-align:center}
+  .shop-pay{padding:16px 14px}
   .shop-pay{position:static}
   .shop-form iframe{min-height:1240px}
 }
@@ -453,8 +459,8 @@ body.shop{padding-bottom:0;display:flex;flex-direction:column;min-height:100vh;b
 </div>
 <div class="shop-col shop-col--pay">
 <div class="shop-pay">
-<p class="shop-chips"><span>32 Seiten · PDF</span></p>
 <h1>Bestellung abschließen</h1>
+<p class="shop-hint">Mit Apple Pay oder Google Pay reicht ein Tipp. Sonst einfach mit Karte.</p>
 <div class="shop-embed">
 <div id="whop-checkout" style="min-height:420px"></div>
 <p class="shop-fine" style="text-align:center">Die Kasse lädt nicht? <a href="https://whop.com/checkout/plan_5LFjheJuQpkVQ/">Hier sicher bei Whop bezahlen</a></p>
